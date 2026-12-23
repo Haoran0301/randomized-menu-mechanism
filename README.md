@@ -59,4 +59,4 @@ python3 -B deterministic/benchmark.py --report verification_summary.json
 python3 -B figures/render.py
 ```
 
-The figure scripts generate TikZ inputs. Compiling the full manuscript requires a separate LaTeX source checkout. The compiled PDF is available in [`paper/`](paper/) and as a [release download](https://github.com/Haoran0301/randomized-menu-mechanism/releases/download/v1.0.0/randomized-menu-mechanism.pdf).
+The figure scripts generate TikZ inputs. Compiling the full manuscript requires a separate LaTeX source checkout. The latest PDF is available in [`paper/`](paper/) and as a [direct download](https://raw.githubusercontent.com/Haoran0301/randomized-menu-mechanism/main/paper/main.pdf).
