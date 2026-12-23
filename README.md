@@ -10,11 +10,11 @@ The dominant-strategy incentive compatibility (DSIC) and individual rationality 
 
 ## Setup
 
-Use a 64-bit Linux system with Python 3.10 or newer (the core evaluator and verifier in `code/` use **only the Python standard library**, with zero third-party packages), GNU `g++` with C++17, OpenMP and signed 128-bit integers (`__int128`), and a writable temporary directory. Run commands from the project root.
+Use Python 3.10 or newer and a writable temporary directory. The core evaluator and verifier use only the Python standard library. On 64-bit Linux, use GNU `g++` with C++17, OpenMP, and signed 128-bit integers (`__int128`). On macOS, follow the [Apple Clang setup and verification run](reproduction/macos.md). Run commands from the project root.
 
 ### Restore the tariff archive first
 
-Both evaluation and verification require the uncompressed dyadic upper-edge tariff table `code/data/upper_tariffs.txt` (`446,401,059` bytes, SHA-256 `f9ba6252dc61324eca5155d2eed1aab33e66e86d7406c64c2e739d16f654a4dc`). Because Git excludes files above 100 MB, obtain the single compressed release asset (`upper_tariffs.manifest.json` and `upper_tariffs.txt.gz.part01`, `171 MiB`) into `release_assets/` at the project root (or set `MECHANISM_TARIFFS_PATH` if already unpacked elsewhere):
+Both evaluation and verification require the uncompressed dyadic upper-edge tariff table `code/data/upper_tariffs.txt` (`446,401,059` bytes, SHA-256 `f9ba6252dc61324eca5155d2eed1aab33e66e86d7406c64c2e739d16f654a4dc`). Download both tariff files (`upper_tariffs.manifest.json` and `upper_tariffs.txt.gz.part01`) from [release `v1.0.0`](https://github.com/Haoran0301/randomized-menu-mechanism/releases/tag/v1.0.0) into `release_assets/` at the project root. If the table is already unpacked elsewhere, set `MECHANISM_TARIFFS_PATH` to its path.
 
 ```bash
 python3 code/scripts/pack_upper_tariffs.py unpack --in-dir release_assets/
@@ -35,6 +35,8 @@ python3 code/evaluate.py --json 91/100 7/20 43/50 21/50
 At `(0.91, 0.35)` vs. `(0.86, 0.42)`, buyer 1 receives item 1 with probability `1` and item 2 with probability `153003/500000` (`0.306006`) at expected payment `0.99999715`, while buyer 2 exits. See [code/README.md](code/README.md) for API notes.
 
 ## Verification
+
+On Linux, run the following commands.
 
 ```bash
 python3 code/verify.py --quick

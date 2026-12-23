@@ -1,6 +1,6 @@
 # Checking the auction
 
-Commands and archive layout are documented in the [project README](../README.md). Run commands from the project root. The core evaluator and verifier in `code/` use **only the Python 3.10+ standard library** (`fractions.Fraction`, `json`, `hashlib`, etc.) and a C++17 compiler (`g++` with OpenMP and `__int128`). Both quick and full checks require `data/upper_tariffs.txt`.
+Commands and archive layout are documented in the [project README](../README.md). Run commands from the project root. The core evaluator and verifier in `code/` use **only the Python 3.10+ standard library** (`fractions.Fraction`, `json`, `hashlib`, etc.). The full check also uses C++17 with OpenMP and `__int128`. See the [macOS instructions](../reproduction/macos.md) for Apple Clang. Both quick and full checks require `data/upper_tariffs.txt`.
 
 The module `src.mechanism` implements the piecewise-affine opponent-contingent lottery menu and profile evaluation. Construct `fractions.Fraction` inputs from strings for exact rational arithmetic. The method `menu(w)` returns the ordered option list for one physical item labeling (treat cached lists as read-only). The method `evaluate_profile(v, w)` returns the two allocations and expected payments averaged across the fair public item-label permutation. To inspect the same-price deterministic four-corner restriction $\mathcal{D}$ analyzed in the paper, import `corners` and `deterministic` from `compare.py` with `code/` on `PYTHONPATH`.
 

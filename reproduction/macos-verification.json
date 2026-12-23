@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "supply_excess": "0",
+  "certified_revenue_rational": "87734522167395187149/100000000000000000000",
+  "certified_revenue_upper_rational": "17546904557394518313/20000000000000000000",
+  "certified_revenue_decimal_20d": "0.87734522167395187149",
+  "certified_revenue_upper_decimal_20d": "0.87734522786972591565",
+  "components": {
+    "four_corner_base": "875949122731547341/1000000000000000000",
+    "weak_and_affine_surcharges": "376162755570749/100000000000000000000",
+    "upper_edge_lotteries": "1392337314848823/1000000000000000000"
+  },
+  "base": {
+    "cash": [
+      "87734522167395187149/100000000000000000000",
+      "17546904557394518313/20000000000000000000"
+    ],
+    "four_corner_units": [
+      875949122731547341,
+      875949122731557761
+    ],
+    "upper_edge_units": [
+      1392337314848823,
+      1392343510612327
+    ],
+    "weak_and_fee_units": [
+      376162755570749,
+      376162755582765
+    ],
+    "weak_area": "19719/80000",
+    "upper_quotes": 9743809,
+    "upper_blocks": 1839512,
+    "four_corner_products": 434305600
+  },
+  "elapsed_seconds": 252.08
+}

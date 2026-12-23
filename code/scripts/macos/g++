@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+libomp_prefix=${LIBOMP_PREFIX:-}
+if [[ -z "$libomp_prefix" ]] && command -v brew >/dev/null 2>&1; then
+    libomp_prefix=$(brew --prefix libomp 2>/dev/null) || libomp_prefix=
+fi
+if [[ -z "$libomp_prefix" || ! -f "$libomp_prefix/include/omp.h" || ! -f "$libomp_prefix/lib/libomp.dylib" ]]; then
+    printf '%s\n' 'OpenMP is required. Install it with `brew install libomp` or set LIBOMP_PREFIX to an existing installation.' >&2
+    exit 1
+fi
+
+args=()
+for arg in "$@"; do
+    if [[ "$arg" == -fopenmp ]]; then
+        args+=(-Xpreprocessor -fopenmp)
+    else
+        args+=("$arg")
+    fi
+done
+
+# Clang's floating-point simplex proposes witnesses that are checked with integers.
+# Disable fused operations so candidate selection reproduces the verified result.
+exec /usr/bin/clang++ -ffp-contract=off -I "$libomp_prefix/include" \
+    "${args[@]}" -L "$libomp_prefix/lib" -Xlinker -rpath -Xlinker "$libomp_prefix/lib" -lomp
