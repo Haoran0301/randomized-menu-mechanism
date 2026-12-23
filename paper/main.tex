@@ -370,6 +370,9 @@ Figure~\ref{fig:decomp}a plots all three cumulative differences across $7{,}282$
 We have presented a compact, purely piecewise-affine opponent-contingent lottery-menu mechanism $\M$ for the two-bidder, two-item uniform DSIC auction, establishing exact DSIC and pointwise IR in expected utility, pointwise unit-supply feasibility on $[0,1]^4$, and a tight two-sided expected-revenue enclosure $[0.87734522167395187149,\, 0.87734522786972591565]$. Comparing $\M$ against both its own deterministic four-corner restriction $\D$ ($> +1{,}392.33\text{ ppm}$ at fixed corner prices) and a separately optimized deterministic auction $\B$ ($\ge +309.05\text{ ppm}$) demonstrates that essentially the entire randomization advantage arises directly from piecewise-affine partial-bundle lotteries on strong-opponent rows where bilateral supply pushes singleton reserves above $2/3$.
 
 \paragraph{Reproducing the Proof and Comparisons.}
+The mechanism parameters and verification code are available from the \href{https://github.com/Haoran0301/randomized-menu-mechanism}{GitHub repository}.
+The compressed upper-edge tariff table and its manifest are attached to \href{https://github.com/Haoran0301/randomized-menu-mechanism/releases/tag/v1.0.0}{release \texttt{v1.0.0}}.
+
 The core evaluator and verifier in \file{code/} require only the Python~3.10+ standard library and a C++17 compiler with OpenMP. The SHA-256 digests pinning the $21$-file core inventory, the uncompressed tariff table, and the supplementary comparison inventory are:
 \begin{center}\footnotesize
 \begin{tabular}{@{}ll@{}}
