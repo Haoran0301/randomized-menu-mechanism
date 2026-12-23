@@ -1,0 +1,397 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{graphicx,xcolor,tikz}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+
+\definecolor{ink}{HTML}{153550}
+\definecolor{navy}{HTML}{163E64}
+\definecolor{sea}{HTML}{126B73}
+\definecolor{teal}{HTML}{1B6CA8}
+
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=sea,urlcolor=sea]{hyperref}
+
+\captionsetup{font=small,labelfont={bf,color=navy},margin=6pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\Rev}{\operatorname{Rev}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\U}{\mathrm{Uniform}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+
+\title{\textbf{A Randomized Menu Mechanism for the\\Two-Bidder Two-Item Uniform Auction}}
+
+\author{
+  \textbf{Haoran Sun}\thanks{The primary theoretical reasoning, mechanism construction, and experimental verification in this work were carried out by GPT~6.2 and 6.3~Astra, and the manuscript was written by Google Gemini Carbon; throughout the study, the author guided the research via extensive instructions and reviewed and verified all results.}\\
+  Peking University\\
+  \texttt{sunhaoran0301@stu.pku.edu.cn}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study revenue-maximizing dominant-strategy auctions for two additive, risk-neutral buyers competing for two heterogeneous unit-supply items with independent $\U[0,1]$ valuations. By the Taxation Principle, any dominant-strategy incentive-compatible (DSIC) mechanism presents each buyer with a menu determined by the rival's report, yet unit supply couples the two conditional menus pointwise across $[0,1]^4$. We construct an explicit piecewise-affine opponent-contingent lottery-menu mechanism $\M$---combining a weak-rival monopoly region, a $10{,}420$-triangle four-corner base tariff, and dyadic partial-bundle lotteries offering one item with certainty and the second with intermediate probability (posting at most five fractional quotes per edge on any leaf)---with complete boundary and tie-breaking rules on $[0,1]^4$. Using exact integer separating-hyperplane certificates and outward-rounded degree-three cubature, we prove that $\M$ is DSIC and individually rational in expected utility at every report profile, satisfies pointwise unit supply everywhere, and achieves total expected revenue enclosed within $[0.87734522167395187149,\, 0.87734522786972591565]$. To clarify the role of randomization, we pair this certificate with two deterministic comparisons: (i)~holding $\M$'s corner prices fixed, deleting the fractional options yields a feasible deterministic auction $\D$ with $\Rev(\D) \approx 0.8759528844$, so partial-bundle lotteries contribute more than $+0.00139233$ ($+1{,}392.33\text{ ppm}$); and (ii)~relative to a separately optimized deterministic conditional-menu auction $\B$ ($\Rev(\B) \approx 0.87703617$), $\M$ achieves an interval-certified revenue gain of at least $+0.00030905$ ($+309.05\text{ ppm}$).
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+% =====================================================================
+
+Characterizing revenue-maximizing auctions for multiple heterogeneous items and multiple competing buyers is a long-standing open problem in mechanism design. For a single item ($m = 1$) with independent $\U[0,1]$ valuations, \citet{myerson1981optimal} proved that a deterministic second-price auction with reserve price $1/2$ is optimal among all randomized mechanisms. Once $m \ge 2$ items are sold even to a \emph{single} additive buyer ($n = 1$), bundling strictly dominates separate sales \citep{palfrey1983bundling,mcafee1988multidimensional,armstrong1996multiproduct,rochet1998ironing}, lotteries can strictly outperform all deterministic posted-price menus \citep{thanassoulis2004haggling,manelli2007multidimensional,pavlov2011optimal,daskalakis2017strong}, and optimal menu complexity can be unbounded \citep{briest2015pricing,hart2015maximal,hart2019selling}. Remarkably, in the canonical single-buyer two-item $\U[0,1]^2$ benchmark, randomization provides no advantage: \citet{manelli2006bundling} and \citet{pavlov2011optimal} showed that the optimal mechanism is a four-option deterministic menu posting each singleton at $2/3$ and the grand bundle at $(4-\sqrt{2})/3$, earning $(12+2\sqrt{2})/27 \approx 0.549201$ \citep[see also][]{giannakopoulos2018duality}.
+
+When two additive buyers compete for two unit-supply items with independent $\U[0,1]$ valuations, the screening problem changes qualitatively. By the Taxation Principle \citep{rochet1987necessary}, any dominant-strategy incentive-compatible (DSIC) mechanism presents each buyer with a menu $\M_i(v_{-i})$ determined by the rival's report. Unlike in the single-buyer setting, however, $\M_1(w)$ and $\M_2(v)$ cannot be chosen independently: at every joint report profile $(v, w) \in [0,1]^4$, the options selected by $v$ from $\M_1(w)$ and by $w$ from $\M_2(v)$ must respect unit supply on both items.
+
+To see intuitively why inter-bidder competition opens room for partial-bundle lotteries where single-buyer monopoly pricing does not, consider a buyer with valuations $v = (0.91, 0.35)$ facing a rival who reports $w = (0.86, 0.42)$. Because the rival values item~$1$ at $0.86$ and the pair at $1.28$, preventing overselling forces $\M_1(w)$ to post high deterministic reserves---for example, pricing item~$1$ near $0.93235$, item~$2$ near $0.61314$, and the bundle near $1.28282$. Under those four deterministic options, buyer~$1$ exits and pays zero, even when buyer~$2$ at $(0.86, 0.42)$ simultaneously fails to clear the reverse menu $\M_2(v)$, leaving both goods unsold. Suppose we augment $\M_1(w)$ with a partial-bundle lottery $(1, 0.306006)$---allocating item~$1$ for sure and item~$2$ with probability $0.306006$---at a price just below $1.00$, discounted beneath the singleton--bundle chord. Buyer~$1$ now earns positive expected utility ($\approx 0.0171$) and pays nearly $1.00$. The central challenge is global feasibility: promising all of item~$1$ and a positive share of item~$2$ to buyer~$1$ is valid only if buyer~$2$ exits at $(v, w)$, and this mutual compatibility must hold at every profile in $[0,1]^4$.
+
+\paragraph{Contributions.}
+We construct a simple, purely piecewise-affine opponent-contingent lottery-menu mechanism $\M$ for the two-bidder, two-item independent $\U[0,1]$ auction, certify its exact feasibility and expected revenue on $[0,1]^4$, and analyze how its partial-bundle lotteries compare against deterministic pricing:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Piecewise-Affine Lottery-Menu Mechanism and Two-Sided Revenue Certificate (Sections~\ref{sec:model}--\ref{sec:proof}).} Every conditional menu $\M(w)$ is defined directly by piecewise-affine corner prices on a $10{,}420$-triangle opponent mesh together with barycentrically interpolated upper-edge lottery discounts on dyadic subtriangles (at most five fractional quotes per edge on any leaf)---requiring no post-hoc patches or runtime optimization search---with explicit rules on all boundaries and ties. Combining exact integer Farkas separation across $434{,}305{,}600$ base triangle pairs and $9{,}743{,}809$ dyadic upper-edge quotes with outward-rounded degree-three cubature, Theorem~\ref{thm:main} proves DSIC and pointwise IR in expected utility, pointwise unit supply everywhere on $[0,1]^4$, and the tight two-sided expected-revenue enclosure
+  \[
+    0.87734522167395187149 \;\le\; \Rev(\M) \;\le\; 0.87734522786972591565.
+  \]
+  \item \textbf{Exact Wedge Identity and Two Deterministic Comparisons (Section~\ref{sec:comparison}).} We prove an exact integration-by-parts wedge identity (Proposition~\ref{prop:wedge}) explaining why partial-bundle discounts strictly raise conditional row revenue once rival-induced item reserves exceed the $2/3$ monopoly cutoff while leaving top-boundary utility traces unchanged. We then evaluate $\M$ against two deterministic benchmarks:
+  \begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \emph{Same-price lottery contribution ($\M$ vs.\ $\D$):} Deleting all fractional options from $\M$ while holding corner prices and tie order fixed yields a feasible deterministic auction $\D$ with $\Rev(\D) \in [0.87595288435,\, 0.87595288436]$. At fixed corner prices, adding the partial-bundle lotteries raises expected revenue by strictly more than $+0.00139233$ ($+1{,}392.33\text{ ppm}$).
+    \item \emph{Comparison with a separately priced deterministic auction ($\M$ vs.\ $\B$):} Relative to a separately optimized deterministic conditional-menu auction $\B$ enclosed within $\Rev(\B) \in [0.877036169553,\, 0.877036169615]$, $\M$ achieves an interval-certified net revenue gain of at least $+0.00030905$ ($+309.05\text{ ppm}$), trading off base-price concessions on deterministic sales for larger partial-bundle screening gains.
+  \end{itemize}
+\end{enumerate}
+Both the globally optimal randomized revenue and the globally optimal deterministic revenue on $[0,1]^4$ remain open; our construction provides a transparent, self-contained randomized mechanism and rigorous interval comparisons within this canonical model.
+
+\begin{table}[t!]
+\centering
+\caption{Summary of benchmarks and mechanisms in the two-bidder, two-item i.i.d.\ $\U[0,1]$ additive DSIC auction. ``Exact'' and ``Certified interval / lower bound'' entries denote mathematically or computer-assisted certified quantities on $[0,1]^4$; neural-network entries report empirical grid-postprocessed estimates.}
+\label{tab:benchmarks}
+\small
+\setlength{\tabcolsep}{6.5pt}
+\renewcommand{\arraystretch}{1.16}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllr@{}}
+\toprule
+\textbf{Mechanism} & \textbf{Allocation Type} & \textbf{Verification Status} & \textbf{Expected Revenue} \\
+\midrule
+Separate Myerson ($2 \times \mathrm{SPA}(1/2)$) \citep{myerson1981optimal} & Deterministic & Exact closed form & $5/6 \approx 0.83333333$ \\
+Optimal Grand Bundling ($\mathrm{SPA}(\sqrt{2/3})$) & Deterministic & Exact closed form & $\tfrac{23}{30}+\tfrac{4\sqrt{6}}{135} \approx 0.83924414$ \\
+Menu Neural Network (\texttt{GemNet}) \citep{wang2024gemnet,jiang2026duality} & Deterministic grid & Empirical estimate & $\approx 0.876\phantom{00000}$ \\
+Explicit Primal--Dual Construction \citep{fang2026explicit} & Randomized / menu & Numerical certificate & Preprint \& code (2026) \\
+Limit Conditional-Menu Construction \citep{atashbar2026exact} & Deterministic limit & Certified lower bound & $> 0.87697\phantom{000}$ \\
+\midrule
+Same-Price Four-Corner Restriction $\D$ (Sec.~\ref{sec:same-price}) & Deterministic menu & Certified interval & $[0.87595288435,\, 0.87595288436]$ \\
+Separately Priced Deterministic Benchmark $\B$ (Sec.~\ref{sec:benchmark-b}) & Deterministic menu & Analytic + interval & $[0.87703616955,\, 0.87703616962]$ \\
+\textbf{Piecewise-Affine Lottery Menu $\M$ (Thm.~\ref{thm:main})} & \textbf{Randomized menu} & \textbf{Certified interval} & $\mathbf{[0.87734522167,\, 0.87734522787]}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Related Literature.}
+Theoretical work on multi-bidder multi-item auctions has developed constant-factor approximations and duality frameworks \citep{yao2015n,cai2016duality}, established separations between Bayesian and dominant-strategy incentive compatibility \citep{yao2017dominant,yin2026optimal}, and solved revenue maximization on sufficiently shifted uniform supports where virtual values are everywhere positive \citep{okada2026revenue}. On the unshifted cube $[0,1]^4$, differentiable economics introduced neural auction discovery via \texttt{RegretNet} \citep{duetting2019optimal,duetting2024optimal}, where small incentive regret precludes valid lower bounds on exact DSIC revenue. Strategy-proof neural menu architectures \citep{shen2019automated,curry2020certifying,wang2024gemnet,jiang2026duality} guarantee DSIC via opponent-dependent menus and enforce feasibility on discretized grids, reaching empirical revenues near $0.876$ (Table~\ref{tab:benchmarks}). Concurrent work explores explicit primal--dual certificates \citep{fang2026explicit} and limit deterministic conditional menus exceeding $0.87697$ \citep{atashbar2026exact}. Our paper complements these directions with a compact, purely piecewise-affine randomized menu mechanism defined and verified across the entire continuum $[0,1]^4$.
+
+% =====================================================================
+\section{Model and Main Result}
+\label{sec:model}
+% =====================================================================
+
+Two risk-neutral buyers $i \in \{1, 2\}$ compete for two indivisible unit-supply goods $j \in \{1, 2\}$. Production cost is zero and unsold goods may be retained. Buyer~$i$'s private valuation vector is $v_i = (v_{i1}, v_{i2}) \in [0,1]^2$, with all four coordinates drawn independently from $\U[0,1]$. Receiving marginal winning probabilities $q = (q_1, q_2) \in [0,1]^2$ at expected payment $p \ge 0$ yields expected quasilinear utility $v_i \cdot q - p = v_{i1} q_1 + v_{i2} q_2 - p$.
+
+A direct randomized mechanism specifies measurable marginal allocation functions $x_i : [0,1]^4 \to [0,1]^2$ and expected payment functions $p_i : [0,1]^4 \to \R_{\ge 0}$ for $i \in \{1, 2\}$ satisfying three exact pointwise conditions at \emph{every} report profile $(v, w) \in [0,1]^4$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Dominant-Strategy Incentive Compatibility (DSIC) in Expected Utility:} Fixing any rival report $w \in [0,1]^2$, truthful reporting maximizes expected utility over the mechanism's internal randomness:
+  \begin{equation}
+    v \cdot x_1(v, w) - p_1(v, w) \;\ge\; v \cdot x_1(b, w) - p_1(b, w) \qquad \forall v, b, w \in [0,1]^2,
+    \label{eq:dsic}
+  \end{equation}
+  and symmetrically for buyer~$2$ holding $v$ fixed.
+  \item \textbf{Pointwise Individual Rationality (IR) in Expected Utility:} At every truthful profile $(v, w) \in [0,1]^4$, $v \cdot x_1(v, w) - p_1(v, w) \ge 0$ and $w \cdot x_2(v, w) - p_2(v, w) \ge 0$.
+  \item \textbf{Pointwise Unit-Supply Feasibility:} At every report pair $(v, w) \in [0,1]^4$ and for each item $j \in \{1, 2\}$,
+  \begin{equation}
+    0 \;\le\; x_{1j}(v, w),\; x_{2j}(v, w) \;\le\; 1 \qquad\text{and}\qquad x_{1j}(v, w) + x_{2j}(v, w) \;\le\; 1.
+    \label{eq:supply}
+  \end{equation}
+\end{enumerate}
+
+Let $\Rev(\M) := \mathbb{E}_{(v,w)\sim\U([0,1]^4)}[p_1(v, w) + p_2(v, w)]$ denote expected total payment under truthful reporting. Note that DSIC and IR concern expected utility over the mechanism's internal lottery draws at each fixed report profile. Any marginal pair satisfying \eqref{eq:supply} admits an immediate ex post implementation that never oversells either item: for each item $j \in \{1,2\}$, draw $U_j \sim \U[0,1)$, assign item~$j$ to buyer~$1$ on $[0, x_{1j}(v,w))$ and to buyer~$2$ on $[1 - x_{2j}(v,w), 1)$---which are disjoint intervals---and charge the deterministic payments $p_1(v,w), p_2(v,w)$ regardless of the draw (no ex post IR guarantee conditional on each realized draw is needed).
+
+\begin{theorem}[Feasibility and Two-Sided Revenue Enclosure of $\M$]
+\label{thm:main}
+For the piecewise-affine opponent-contingent lottery-menu mechanism $\M$ defined in Section~\ref{sec:rule} and verified in Section~\ref{sec:proof}, truthful reporting maximizes each buyer's expected utility against every rival report, both buyers earn nonnegative expected utility at every truthful profile, and the marginal allocation probabilities sum to at most~$1$ for each item $j \in \{1, 2\}$ at every report pair in $[0,1]^4$. Under the uniform prior on $[0,1]^4$, total expected revenue satisfies
+\begin{equation}
+  \frac{87734522167395187149}{10^{20}} \;\le\; \Rev(\M) \;\le\; \frac{17546904557394518313}{2\times 10^{19}},
+  \label{eq:main-bound}
+\end{equation}
+or in decimal form, $0.87734522167395187149 \le \Rev(\M) \le 0.87734522786972591565$.
+\end{theorem}
+
+% =====================================================================
+\section{Construction of the Piecewise-Affine Lottery Menu \texorpdfstring{$\M$}{M}}
+\label{sec:rule}
+% =====================================================================
+
+For each rival report $w = (w_1, w_2) \in [0,1]^2$, the mechanism constructs an ordered finite menu (\emph{row}) $M(w)$ of allocation--price pairs $(q, p) \in [0,1]^2 \times \R_{\ge 0}$, always beginning with free exit $((0,0), 0)$. Unlike multi-stage heuristic post-processing, $M(w)$ is purely piecewise-affine: on every leaf triangle of the opponent partition, every posted price is an explicit affine function of $w$. Table~\ref{tab:archive} lists the five compact ASCII/JSON parameter files (and the uncompressed dyadic quote table) in \file{code/data/} that specify $M(w)$; our reference evaluator computes with exact rationals for rational inputs, while identical formulas apply over $\R$ for arbitrary real reports.
+
+\begin{table}[t!]
+\centering
+\caption{Parameter tables defining the piecewise-affine conditional menus of $\M$ in \file{code/data/}.}
+\label{tab:archive}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{3.0cm}p{3.9cm}p{8.4cm}@{}}
+\toprule
+\textbf{Component} & \textbf{Parameter Table} & \textbf{Role in Mechanism Specification and Proof} \\
+\midrule
+Base BSP mesh & \file{surface.json} & $10{,}420$-triangle opponent partition, stored affine corner prices, Farkas normals, reciprocal gates, and affine rankings \\
+Corner surcharges & \file{affine_tariffs.json} & Nonnegative corner surcharges on marked depth-$3$ subtriangles carrying no fractional offers \\
+Upper-edge lotteries & \file{upper.index}, \file{upper_tariffs.txt} & $9{,}743{,}809$ dyadic upper-edge quotes $(1,s)$ and $(s,1)$ across $7{,}405$ roots ($1{,}839{,}512$ dyadic leaf blocks; $\le 5$ quotes per edge) \\
+Proof auxiliaries & \file{allocation_caps.tsv}, \file{lower_edge.json} & Rebuilt per-root endpoint discount ceilings and $24$-cell reverse-price specification for base mesh verification \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{1.\ Weak-Rival Monopoly Region.}
+Sort the rival report $w \in [0,1]^2$ into nonincreasing order $w_1 \ge w_2$, recording whether the two coordinates were swapped. First, if $w$ belongs to the closed weak-rival polygon
+\begin{equation}
+  W_0 \;:=\; \big\{w \in [0,1]^2 : \max(w_1, w_2) \le 0.51 \text{ and } w_1 + w_2 \le 0.855\big\},
+  \label{eq:w0}
+\end{equation}
+the row immediately posts the four-option monopoly menu: free exit $((0,0), 0)$, both singletons $((1,0), 2/3)$ and $((0,1), 2/3)$, and the grand bundle $((1,1), Q_{\mathrm{rat}})$ with $Q_{\mathrm{rat}} := 861928813 / 10^9$ (a nine-digit rational approximation to $(4-\sqrt{2})/3$).
+
+\paragraph{2.\ Piecewise-Affine Four-Corner Base Tariff.}
+Outside $W_0$, we locate the sorted report $w$ in the binary space partition (\file{surface.json}), whose convex leaves are triangulated into $10{,}420$ root triangles prior to clipping to $[0,1]^2$. Stored coordinates relate to physical coordinates via the affine pullback $\tilde{w} = h(1, 1) + k w$, where $h := 1/400$ and $k := 1 - h = 399/400$. Evaluating the root triangle's stored affine price planes $(\widetilde{A}, \widetilde{B}, \widetilde{P})$ at $\tilde{w}$, subtracting $h$ per allocated unit, and dividing by $k$ yields the physical corner prices in sorted item order:
+\begin{equation}
+  A(w) = \frac{\widetilde{A}(\tilde{w}) - h}{k}, \qquad B(w) = \frac{\widetilde{B}(\tilde{w}) - h}{k}, \qquad P(w) = \frac{\widetilde{P}(\tilde{w}) - 2h}{k}.
+  \label{eq:pullback}
+\end{equation}
+On a subset of root triangles carrying no fractional offers (\file{affine_tariffs.json}), the root triangle is uniformly subdivided into $4^3 = 64$ congruent depth-$3$ subtriangles; if $w$ lies strictly inside a marked subtriangle, the listed nonnegative integer surcharges scaled by $(10^6 k)^{-1}$ are added to $(A, B, P)$. Across every triangle, the four deterministic corner options---exit, item~$1$ at $A$, item~$2$ at $B$, and the bundle at $P$---satisfy
+\begin{equation}
+  A \ge w_1, \quad B \ge w_2, \quad P \ge w_1 + w_2, \quad \max(A, B) \le P \le A + B, \quad A, B \le 1.
+  \label{eq:base-invariants}
+\end{equation}
+
+\paragraph{3.\ Dyadic Upper-Edge Partial-Bundle Offers.}
+On $7{,}405$ root triangles (disjoint from both $W_0$ and all surcharge-marked triangles), \file{upper.index} and \file{upper_tariffs.txt} specify a dyadic triangle-bisection tree totaling $1{,}839{,}512$ leaf blocks. Follow the recorded splits for $w$, subject to the boundary rule below. If the selected child has neither a record nor any recorded descendant, retain only the four corners. This occurs for $22$ children in the archive. Otherwise, the selected leaf $T_{\mathrm{leaf}}$ provides two short lists of partial-bundle offers (at most five quotes per list)---one along edge $(1, s)$ (full item~$1$ and probability $s \in (0,1)$ of item~$2$) and one along edge $(s, 1)$ (full item~$2$ and probability $s \in (0,1)$ of item~$1$). Shares are stored as integers in $(0, 10^6)$ and scaled by $10^{-6}$. Each quote stores three integer vertex discounts $(d^{(1)}, d^{(2)}, d^{(3)})$; interpolating them with the exact barycentric coordinates $(\lambda_1, \lambda_2, \lambda_3)$ of $w$ in $T_{\mathrm{leaf}}$ and dividing by $10^{12} k$ defines the affine discount $d_j(s; w) := (10^{12} k)^{-1}\sum_{r=1}^3 \lambda_r d^{(r)}$ below the singleton--bundle chord:
+\begin{equation}
+  p_j(s; w) \;=\; (1 - s)A_j(w) + s P(w) - d_j(s; w), \qquad (A_1, A_2) := (A, B).
+  \label{eq:inherited-edge}
+\end{equation}
+Only the quotes of the selected leaf, if recorded, appear in $M(w)$, so $|M(w)| \le 14$.
+
+\paragraph{4.\ Closed-Domain Boundary Rule and Symmetrized Choice.}
+Boundary and tie cases are fixed deterministically everywhere on $[0,1]^4$. The closed weak-rival test $w \in W_0$ in \eqref{eq:w0} has top priority. Outside $W_0$, any sorted report lying on the outer faces $w_1 = 1$ or $w_2 = 0$, on the diagonal $w_1 = w_2$, outside all open root triangles, or on an exact bisector tie of a dyadic split in \file{upper_tariffs.txt} receives the exit-only row $\{((0,0), 0)\}$ (on internal depth-$3$ subtriangle boundaries of a surcharge-marked root, the root triangle's unsurcharged affine prices \eqref{eq:pullback} apply). If the original report satisfied $w_1 < w_2$, item coordinates of all options are transposed back to physical item labels, keeping $((1,0), A_{\mathrm{phys}})$ ordered ahead of $((0,1), B_{\mathrm{phys}})$.
+
+Facing $M(w)$, a buyer reporting $v \in [0,1]^2$ selects the \emph{first} option maximizing $v \cdot q - p$, so exit $((0,0), 0)$, singleton~$1$, singleton~$2$, and the bundle precede all fractional upper-edge offers in archive order. Finally, both buyers share a fair public permutation of the two item labels: the mechanism evaluates the deterministic choice rule under identity labels $(1,2)$ and swapped labels $(2,1)$ (undoing the label swap on allocations) and awards their equal-weight average. Because every operation reduces to finitely many affine comparisons, $\M$ is measurable and explicitly defined at every profile in $[0,1]^4$.
+
+% =====================================================================
+\section{Feasibility Proof and Outward Revenue Certification}
+\label{sec:proof}
+% =====================================================================
+
+\paragraph{Incentives, Participation, and Fixed-Label Reduction.}
+Fix any rival report $w \in [0,1]^2$ and either realization of the common item-label permutation. Because the entire row $M(w)$ depends solely on $w$, truthfully reporting $v$ achieves $\max_{(q,p)\in M(w)} (v \cdot q - p)$, which no misreport $b \in [0,1]^2$ (selecting from the same menu $M(w)$) can exceed, and free exit $((0,0), 0) \in M(w)$ ensures this maximum is nonnegative. Taking the $1/2$--$1/2$ average over the two item-label permutations preserves DSIC, pointwise IR, and unit supply \eqref{eq:supply}, reducing feasibility to a single fixed labeling.
+
+\subsection{Pointwise Unit-Supply Compatibility}
+\label{sec:supply-proof}
+
+Every non-exit option in $M(w)$ awards at least one good with probability~$1$. We certify that at every profile $(v, w) \in [0,1]^4$: (i)~two buyers never simultaneously win two-good options or the same singleton, and (ii)~no upper-edge partial-bundle winner ever collides with a reverse corner or reverse upper-edge winner.
+
+\paragraph{Four-Corner Farkas Separation and Weak-Region Clearance.}
+On any row, exit wins ties, so any non-exit purchase yields strictly positive utility. By \eqref{eq:base-invariants}, two buyers cannot buy the same singleton ($v_j > A_j(w) \ge w_j > A_j(v) \ge v_j$) or two bundles ($v_1+v_2 > P(w) \ge w_1+w_2 > v_1+v_2$). For buyer~$1$ of type $v$ to buy item~$1$ while buyer~$2$ of type $w$ buys the bundle (which must strictly beat singleton~$2$ by tie priority), all three coordinates of
+\[
+  \underbrace{\big(-A(w),\, w_1 + w_2,\, w_1\big)}_{W(w)} \;+\; \underbrace{\big(v_1,\, -P(v),\, B(v) - P(v)\big)}_{V(v)}
+\]
+must be strictly positive. Across all $(2 \times 10{,}420)^2 = 434{,}305{,}600$ ordered pairs of oriented root triangles $(T, S)$, \file{certify_base} verifies a nonzero vector $n \in \mathbb{Z}_{\ge 0}^3$ satisfying $\max_{w \in T} n \cdot W(w) + \max_{v \in S} n \cdot V(v) \le 0$ at triangle vertices (and depth-$3$ surcharges satisfy $0 \le \Delta A, \Delta B \le \Delta P$, which only shrink singleton and bundle demand regions). Moreover, using the rebuilt per-root endpoint discount caps $(C_j, K_j)$ (\file{allocation_caps.tsv}, verified byte-for-byte by \file{endpoint_caps.cpp}), \file{verify_base.py} checks at every clipped root vertex that $A_j > 0.51$, $P > 0.855$, and $(1-q)(A_j - 0.51) + q(P - 0.855) - (1-q)C_j > 0$ at the worst-case share $q = C_j/(C_j+K_j)$, proving that any rival $w \in W_0$ strictly exits against every active menu outside $W_0$ (and two buyers both in $W_0$ both exit since $\max w_j \le 0.51 < 2/3$ and $w_1+w_2 \le 0.855 < Q_{\mathrm{rat}}$).
+
+\paragraph{Integer Separating Witnesses for All $9{,}743{,}809$ Upper-Edge Quotes.}
+Consider an upper-edge quote $(1, s)$ on a dyadic leaf with discount $d$ and utility $u$. To win, it must strictly beat exit ($u > 0$), item~$1$ ($u > v_1 - A$), and the bundle ($u > v_1 + v_2 - P$), defining three affine coordinates on a cell pair, while a fourth coordinate bounds reverse non-exit utility. Against reverse corners (including lowered reverse singletons on the $24$ test cells of \file{lower_edge.json}), the checker evaluates reverse corner utility directly. Against a competing reverse upper-edge quote, it compares cell-dependent affine ranking scores (including conditional group-pair corrections from \file{surface.json}), adding an outward integer margin so at least one ordering covers ties. Furthermore, reverse discount constraints $d_s \le (1 - s)C_r + s K_r$ from the per-root gate knots form a concave polygonal upper hull on reverse discounts; testing the affine utility bound at each hull segment suffices since maxima occur at breakpoints. Exploiting the stored-coordinate reserve bound $A - d/(1-s) \ge 0.64$ to index reverse polygons, \file{base_replay.cpp} verifies nonnegative integer separating normals using exact 128-bit integer dot products across all $1{,}839{,}512$ dyadic blocks and $9{,}743{,}809$ quotes with zero rejections.
+
+\subsection{Integration-by-Parts Revenue Functional and Outward Cubature}
+\label{sec:cash}
+
+For a fixed rival report $w$, let $u_w(v) := \max_{(q,p)\in M(w)} (v \cdot q - p)$ denote buyer~$1$'s indirect utility and $r(w)$ her conditional expected payment over $v \sim \U([0,1]^2)$. Because $\nabla u_w(v)$ equals the chosen allocation almost everywhere, integrating $p(v, w) = v \cdot \nabla u_w(v) - u_w(v)$ by parts over $[0,1]^2$ gives
+\begin{equation}
+  r(w) \;=\; \int_0^1 u_w(1, y)\,dy + \int_0^1 u_w(x, 1)\,dx - 3\int_{[0,1]^2} u_w(x, y)\,dx\,dy,
+  \label{eq:ibp}
+\end{equation}
+with total expected revenue $\Rev(\M) = 2\int_{[0,1]^2} r(w)\,dw = 4\int_{0 \le w_2 \le w_1 \le 1} r(w)\,dw$ (measure-zero seams do not affect the integral). On a four-corner menu with $0 \le A, B \le 1$ and $\max(A, B) \le P \le A + B$, direct area summation yields the cubic polynomial
+\begin{equation}
+\begin{aligned}
+  r_4(A, B, P) \;=\;{}& A(1 - A)(P - A) + B(1 - B)(P - B) \\
+  & + P\Big[(1 - P + A)(1 - P + B) - \tfrac{1}{2}(A + B - P)^2\Big],
+\end{aligned}
+  \label{eq:r4}
+\end{equation}
+which \file{verify_base.py} integrates over clipped triangles via an exact seven-point degree-three rule, flooring and ceiling at $10^{-18}$ ($10^{-20}$ for $W_0$ and marked surcharges). Proposition~\ref{prop:wedge} gives the exact incremental revenue contributed by the upper-edge partial-bundle lotteries.
+
+\begin{proposition}[Exact Wedge Revenue Identity for Upper-Edge Lotteries]
+\label{prop:wedge}
+Fix a four-corner menu $(A, B, P)$ with item-$1$ purchase cutoff $c(y) := \min(A, P - y)$ on $y \in [0, B]$, and add upper-edge offers $(1, s)$ at prices $p_s$, lowering the cutoff to $g(y) := \min\{c(y), \min_s(p_s - s y)\}$. Suppose the change in indirect utility $u_w$ is confined to a strip $y \in [L, U] \subseteq [0, B]$, the top-boundary trace $u_w(x, 1)$ stays unchanged for all $x \in [0, 1]$, and on $[0, 1] \times [L, U]$ the old and new utilities are $(x - c(y))_+$ and $(x - g(y))_+$ with $0 \le g(y) \le c(y) \le 1$. Then conditional expected revenue changes by
+\begin{equation}
+  \Delta r \;=\; \int_L^U \big(c(y) - g(y)\big)\Big[\tfrac{3}{2}\big(c(y) + g(y)\big) - 2\Big]\,dy.
+  \label{eq:wedge}
+\end{equation}
+In particular, the integrand is strictly positive wherever $c(y) > g(y)$ and $\frac{1}{2}(c(y) + g(y)) > \frac{2}{3}$.
+\end{proposition}
+
+\begin{proof}
+Because $u_w(x, 1)$ is unchanged and utility outside $y \in [L, U]$ is unaltered, only $\int_L^U u_w(1, y)\,dy$ and $-3\int_L^U \int_0^1 u_w(x, y)\,dx\,dy$ in \eqref{eq:ibp} change. At each $y \in [L, U]$, $u_w(1, y)$ gains $(1 - g(y)) - (1 - c(y)) = c(y) - g(y)$, while $\int_0^1 u_w(x, y)\,dx$ gains $\frac{1}{2}(1 - g(y))^2 - \frac{1}{2}(1 - c(y))^2 = \frac{1}{2}(c(y) - g(y))(2 - c(y) - g(y))$. Subtracting three times the interior gain from the boundary gain yields $(c - g)[\frac{3}{2}(c + g) - 2]$.
+\end{proof}
+
+Proposition~\ref{prop:wedge} explains why partial-bundle lotteries improve two-bidder revenue even though four deterministic options are optimal for a single buyer: when $n = 1$, $A = 2/3$ makes $\frac{3}{2}(c + g) - 2 < 0$ for any discount below $c \le 2/3$, whereas with $n = 2$ a strong rival ($w_1 > 2/3$) forces $A(w) \ge w_1 > 2/3$, lifting $c(y)$ into the positive-surplus region. Meanwhile, the certificate's face and opposite-edge checks in \file{base_replay.cpp}---specifically $d_s \le s(P - A)$, $d_s \le (1 - s)(A + B - P)$, and $2 d_s \le (1 - s)(2A - P)$ when both axes carry quotes---guarantee that no upper-edge offer alters $u_w(\cdot, 1)$ at $y = 1$ or overlaps the opposite edge wedge!
+
+\begin{table}[t!]
+\centering
+\caption{Two-sided outward rational enclosure of $\Rev(\M)$ produced by \file{verify.py}. Adding the first two rows alone gives the exact certified enclosure of the same-price four-corner deterministic restriction $\D$.}
+\label{tab:terms}
+\small
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.16}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Mechanism Component} & \textbf{Certified Lower Bound} & \textbf{Certified Upper Bound} \\
+\midrule
+Four-corner base tariff ($10{,}420$ triangles) & $0.87594912273154734100$ & $0.87594912273155776100$ \\
+Weak-rival monopoly $W_0$ \& depth-$3$ surcharges & $+0.00000376162755570749$ & $+0.00000376162755582765$ \\
+\midrule
+\emph{Subtotal: Deterministic four-corner restriction $\D$} & \emph{$0.87595288435910304849$} & \emph{$0.87595288435911358865$} \\
+Dyadic upper-edge partial-bundle lotteries & $+0.00139233731484882300$ & $+0.00139234351061232700$ \\
+\midrule
+\textbf{Total expected revenue $\Rev(\M)$} & $\mathbf{0.87734522167395187149}$ & $\mathbf{0.87734522786972591565}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Outward Cubature and Coordinate Pullback.}
+Under $(U, V) = (A - x, P - x - y)$, \eqref{eq:wedge} integrates $3A - 2 - 3U$ over the demand wedge $0 \le V \le \max_s [d_s - (1 - s)U]/s$. On each dyadic leaf, \file{base_replay.cpp} forms concave lower hulls and interpolated upper hulls of the affine vertex discounts---on which wedge area and signed first $U$-moment have degree at most $2$ and $3$---and encloses the integral via the positive seven-node degree-three triangle cubature (weights $1/20$ at vertices, $2/15$ at midpoints, $9/20$ at the centroid), intersected with elementary bounds and refined by adaptive subdivision up to tolerance $1{,}000$ across every leaf block. Pulling back from stored coordinates $\tilde{w}$ to physical coordinates $w$ scales four-dimensional volume and price by $k^{-5}$ after subtracting $h$ times an upper area enclosure from \file{warp_areas.cpp} (and deducting boundary-clipped cells from the lower bound). Summing the resulting outward intervals in Table~\ref{tab:terms} completes the proof of Theorem~\ref{thm:main}.
+
+% =====================================================================
+\section{Comparison with Deterministic Menu Mechanisms}
+\label{sec:comparison}
+% =====================================================================
+
+To evaluate what partial-bundle randomization accomplishes without conflating lottery design with corner-price changes, we compare $\M$ against two deterministic auctions: its own four-corner deterministic restriction $\D$ (Section~\ref{sec:same-price}) and a separately optimized deterministic conditional-menu benchmark $\B$ (Section~\ref{sec:benchmark-b}).
+
+\subsection{Same-Price Comparison: Value of Fractional Options (\texorpdfstring{$\M$}{M} vs.\ \texorpdfstring{$\D$}{D})}
+\label{sec:same-price}
+
+Fix physical item labels and delete all fractional upper-edge offers from $M(w)$, keeping the four corner options and tie order unchanged, to obtain a deterministic conditional-menu auction $\D$. Because $M(w)$ depends only on $w$ and includes free exit, $\D$ is DSIC and pointwise IR. For these fixed labels, any buyer who chose a corner (including exit) still chooses it after deletion, since the relative order of the remaining options is unchanged. If a buyer chose a fractional offer, it used a positive share of both items. Every non-exit option awards at least one whole item, so feasibility forced the rival to exit. The rival still exits after deletion, and any new corner choice is feasible. Thus $\D$ respects unit supply at every profile.
+
+\begin{figure}[t!]
+\centering
+\resizebox{.96\linewidth}{!}{\input{demand.tex}}
+\caption{\textbf{Same-price demand comparison at rival report $w = (0.86, 0.42)$ ($\D$ vs.\ $\M$).} Both zoomed panels ($v_1 \in [0.78, 1]$, $v_2 \in [0.12, 0.57]$) share identical corner prices. The five orange strips in the right panel denote fractional partial-bundle allocations $(1, s)$ with positive demand area computed by exact rational half-plane clipping; the red dot marks $v = (0.91, 0.35)$.}
+\label{fig:row}
+\end{figure}
+
+Figure~\ref{fig:row} compares $\D$ and $\M$ at the exact rational reports $v = (0.91, 0.35)$ and $w = (0.86, 0.42)$, where the physical corner prices facing buyer~$1$ and buyer~$2$ are
+\[
+\begin{aligned}
+  (A, B, P)(w) &\;\simeq\; (0.932353,\, 0.613143,\, 1.282819), \\
+  (A, B, P)(v) &\;\simeq\; (0.918324,\, 0.571851,\, 1.301617).
+\end{aligned}
+\]
+Under $\D$, \emph{both} buyers exit ($0.91 < 0.932353$ and $1.26 < 1.282819$ for buyer~$1$; $0.86 < 0.918324$ and $1.28 < 1.301617$ for buyer~$2$). Under $\M$, five active fractional strips bow the purchase cutoff inward into a concave curve: buyer~$1$ chooses $(1, 153003/500000) = (1, 0.306006)$ at price $\approx 0.99999715$ (expected utility $\approx 0.01710$), while buyer~$2$ still exits. Integrating over all buyer~$1$ types $v \in [0,1]^2$ at fixed $w = (0.86, 0.42)$---accounting for revenue lost when former bundle buyers switch to cheaper partial bundles---exact rational polygon areas yield
+\[
+  r_{\D}(w) \;\simeq\; 0.4119310660, \quad r_{\M}(w) \;\simeq\; 0.4148860442 \quad (+2{,}954.98\text{ ppm row gain}).
+\]
+Globally across $[0,1]^4$, summing the first two rows of Table~\ref{tab:terms} (\file{compare.py}) encloses $\Rev(\D)$ immediately:
+\begin{equation}
+  0.87595288435 \le \Rev(\D) \le 0.87595288436, \quad \Rev(\M) - \Rev(\D) > 0.00139233.
+  \label{eq:same-price-gap}
+\end{equation}
+Thus, at fixed corner prices, adding partial-bundle lotteries contributes more than $+1{,}392.33\text{ ppm}$ of expected revenue.
+
+\subsection{Comparison with a Separately Priced Deterministic Auction (\texorpdfstring{$\M$}{M} vs.\ \texorpdfstring{$\B$}{B})}
+\label{sec:benchmark-b}
+
+If a seller cannot randomize, she can instead optimize corner prices specifically for four-option deterministic sales. To separate corner-price adjustments from partial-bundle gains, we also compare $\M$ against a separately optimized deterministic conditional-menu auction $\B$ (enclosed in \file{deterministic/}).
+
+\paragraph{Structure and Interval Enclosure of $\B$.}
+The benchmark $\B$ begins from a symmetric four-option tariff $(a(w), b(w), p(w))$ combining a separate-price outer collar on $\max(w_1, w_2) \ge 0.98474907$, discounted interior bundles governed by an algebraic wing equation, and an interior monotone reserve curve. It then applies a small asymmetric report deduction $c := 1/200{,}000$ to buyer~$1$'s first coordinate $x \mapsto (x - c)_+$ (charging buyer~$1$ an extra $c$ per unit of item~$1$ when $x > c$ and withholding item~$1$ when $x \le c$), and restores the exact monopoly menu $(2/3, 2/3, (4-\sqrt{2})/3)$ for buyer~$1$ whenever buyer~$2$ falls in the weak-rival exit region $\{\max w_j \le 1/2,\ w_1+w_2 \le (4-\sqrt{2})/3\}$. If $T(s)$ and $q(s)$ denote the symmetric reference's mean total payment and buyer~$1$'s mean item-$1$ allocation at $x = s$, the deduction shifts expected revenue by $c\,T(0) - \int_{1-c}^1 T(s)\,ds + c\int_0^{1-c} q(s)\,ds$, and monopoly restoration adds $c^2(1/12 + \sqrt{2}/9)$. Verified interval integration encloses $\Rev(\B)$ within
+\begin{equation}
+  0.877036169553203281 \;\le\; \Rev(\B) \;\le\; 0.877036169614940733.
+  \label{eq:rev-b}
+\end{equation}
+Subtracting the \emph{upper} endpoint of \eqref{eq:rev-b} from the lower bound in Theorem~\ref{thm:main} certifies $\Rev(\M) - \Rev(\B) \ge 0.00030905$ ($+309.05\text{ ppm}$), subject to $\B$'s analytic supply reduction and interval integration (neither $\M$ nor Theorem~\ref{thm:main} relies on $\B$).
+
+\begin{figure}[t!]
+\centering
+\resizebox{.86\linewidth}{!}{\input{benchmark_demand.tex}}
+\caption{\textbf{Conditional demand partition for buyer~$1$ at $w = (0.86, 0.42)$ under the separately priced deterministic benchmark $\B$ vs.\ $\M$.} The dashed kink in panel~(b) traces $\B$'s exit boundary; the red dot marks $v = (0.91, 0.35)$, and the five orange strips correspond to active fractional offers.}
+\label{fig:benchmark-demand}
+\end{figure}
+
+\begin{figure}[t!]
+\centering
+\resizebox{\linewidth}{!}{\input{benchmark_prices.tex}}
+\caption{\textbf{Posted price schedules facing buyer~$1$ ($\M$ solid vs.\ $\B$ dashed).} \textbf{(a, b)}~Corner prices as $w_1$ varies at $w_2 = 0.20$ and $w_2 = 0.60$; dotted vertical lines mark $\B$'s separate-price collar threshold. \textbf{(c)}~Convex price curve along $(1, s)$ at $w = (0.86, 0.42)$ compared against $\B$'s two-endpoint chord.}
+\label{fig:posted}
+\end{figure}
+
+\paragraph{Conditional Menus vs.\ Pointwise Profiles (Figures~\ref{fig:benchmark-demand}--\ref{fig:posted}).}
+At $w = (0.86, 0.42)$, $\B$ posts slightly lower corner prices $(0.932296, 0.610769, 1.280005)$ to buyer~$1$ than $\M$ does. Integrated over buyer~$1$'s own valuation $v \in [0,1]^2$, conditional expected payment is higher under $\M$ ($\approx 0.41489$) than under $\B$ ($\approx 0.41292$), as $\M$'s convex $(1, s)$ tariff dips $0.0387$ below $\B$'s chord ($0.0396$ below $\M$'s own chord at $s = 0.306006$; Figure~\ref{fig:posted}c) while avoiding $\B$'s outer-collar jump (Figure~\ref{fig:posted}a--b). At the single profile $(v, w) = ((0.91, 0.35), (0.86, 0.42))$, however, realized total payment goes the other way: under $\B$, buyer~$1$ exits while buyer~$2$ buys the bundle for $1.259995 < 1.28$, whereas under $\M$, buyer~$1$ pays $\approx 1.00$ and buyer~$2$ exits---illustrating why mechanism comparisons must integrate over the full valuation distribution rather than single profiles.
+
+\begin{figure}[t!]
+\centering
+\resizebox{\linewidth}{!}{\input{benchmark_gain.tex}}
+\caption{\textbf{Spatial revenue decomposition across rival reports.} \textbf{(a)}~Cumulative expected-payment differences $F_{\M}(\tau) - F_{\B}(\tau) = (F_{\M}(\tau) - F_{\D}(\tau)) + (F_{\D}(\tau) - F_{\B}(\tau))$ over $[0,\tau]^2$. \textbf{(b)}~Interval-conditional mean payment gain per buyer of $\M$ over $\D$ (green, left axis, in ppm of $10^{-6}$) and unconditional per-buyer fractional-option choice probability including exits (orange, right axis) versus $\max(w_1, w_2)$. Darker and lighter curves show $14{,}641$-node and $7{,}282$-node quadratures plotted directly to their sampled endpoints.}
+\label{fig:decomp}
+\end{figure}
+
+\paragraph{Spatial Decomposition Across Opponent Strength (Figure~\ref{fig:decomp}).}
+Let $r_{i, T}(w)$ denote buyer~$i$'s expected payment against rival report $w$ under mechanism $T$, and define cumulative expected revenue on $[0, \tau]^2$ by
+\[
+  F_T(\tau) \;:=\; \int_{[0, \tau]^2} \big[r_{1, T}(w) + r_{2, T}(w)\big]\,dw, \qquad F_{\M}(\tau) - F_{\B}(\tau) \;=\; \big(F_{\M}(\tau) - F_{\D}(\tau)\big) + \big(F_{\D}(\tau) - F_{\B}(\tau)\big).
+\]
+Figure~\ref{fig:decomp}a plots all three cumulative differences across $7{,}282$ and $14{,}641$ sorted Gauss--Legendre nodes. Comparing the two deterministic tariffs ($\D - \B$, dashed blue), $\M$'s corner pricing outperforms $\B$ at intermediate-to-high cutoffs ($\tau \in [0.75, 0.90]$) and in the outermost rim ($\tau > 0.985$), but concedes revenue on $\tau \in [0.90, 0.985]$ to create bilateral clearance for partial-bundle offers. Adding $\M$'s upper-edge lotteries ($\M - \D$, dash-dotted green) generates a monotonically increasing lift exceeding $+1{,}392\text{ ppm}$ that more than offsets the corner-price concession. In Figure~\ref{fig:decomp}b, fractional choice probability per buyer averages $\approx 0.80\%$ overall and peaks near $\max(w_1, w_2) \approx 0.72$, whereas per-buyer payment gain peaks higher near $0.91$. The plotted cumulative endpoints at $\tau = 1$ ($\approx 291.9$ and $302.9\text{ ppm}$) are raw quadrature diagnostics; the certified $+309.05\text{ ppm}$ gap relies solely on Theorem~\ref{thm:main} and \eqref{eq:rev-b}.
+
+% =====================================================================
+\section{Conclusion and Reproducibility}
+\label{sec:conclusion}
+% =====================================================================
+
+We have presented a compact, purely piecewise-affine opponent-contingent lottery-menu mechanism $\M$ for the two-bidder, two-item uniform DSIC auction, establishing exact DSIC and pointwise IR in expected utility, pointwise unit-supply feasibility on $[0,1]^4$, and a tight two-sided expected-revenue enclosure $[0.87734522167395187149,\, 0.87734522786972591565]$. Comparing $\M$ against both its own deterministic four-corner restriction $\D$ ($> +1{,}392.33\text{ ppm}$ at fixed corner prices) and a separately optimized deterministic auction $\B$ ($\ge +309.05\text{ ppm}$) demonstrates that essentially the entire randomization advantage arises directly from piecewise-affine partial-bundle lotteries on strong-opponent rows where bilateral supply pushes singleton reserves above $2/3$.
+
+\paragraph{Reproducing the Proof and Comparisons.}
+The core evaluator and verifier in \file{code/} require only the Python~3.10+ standard library and a C++17 compiler with OpenMP. The SHA-256 digests pinning the $21$-file core inventory, the uncompressed tariff table, and the supplementary comparison inventory are:
+\begin{center}\footnotesize
+\begin{tabular}{@{}ll@{}}
+\file{code/SHA256SUMS} & \file{5f3cea810b13da4e65dfc5b928bc88439342bf2f2f150e9c37b5691af6a17e3f} \\
+\file{code/data/upper_tariffs.txt} & \file{f9ba6252dc61324eca5155d2eed1aab33e66e86d7406c64c2e739d16f654a4dc} \\
+\file{COMPARISON.sha256} & \file{c620633689453fbb3d273777074c316336347211d3977d78bb65ce4441194986}
+\end{tabular}
+\end{center}
+After restoring \file{code/data/upper_tariffs.txt} as documented in \file{README.md}, run from the release root:
+{\small\begin{verbatim}
+  python3 code/check_files.py
+  python3 code/evaluate.py --json 0.91 0.35 0.86 0.42
+  python3 code/verify.py --threads 16 --json verification_summary.json
+  python3 code/compare.py --report verification_summary.json --figure paper/demand.tex
+\end{verbatim}}
+\noindent The full verification run (about $1.7$ minutes on $16$ CPU threads) reconstructs the $10{,}420$-triangle mesh, checks all $434{,}305{,}600$ four-corner Farkas pairs, replays all $9{,}743{,}809$ dyadic upper-edge quotes, verifies \file{allocation_caps.tsv} byte-for-byte, and certifies the two-sided rational revenue interval (\texttt{-{}-quick} checks the $434.3\text{M}$-pair Farkas certificate and selected profiles in Python). To reproduce the separately priced deterministic benchmark $\B$ and redraw Figures~\ref{fig:benchmark-demand}--\ref{fig:decomp}, install \file{deterministic/requirements.txt} and run:
+{\small\begin{verbatim}
+  python3 -B deterministic/benchmark.py --report verification_summary.json
+  python3 -B figures/render.py
+\end{verbatim}}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

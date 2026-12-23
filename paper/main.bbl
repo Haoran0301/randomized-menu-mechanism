@@ -1,0 +1,193 @@
+\begin{thebibliography}{28}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Armstrong(1996)]{armstrong1996multiproduct}
+Mark Armstrong.
+\newblock Multiproduct nonlinear pricing.
+\newblock \emph{Econometrica}, 64\penalty0 (1):\penalty0 51--75, 1996.
+
+\bibitem[Atashbar(2026)]{atashbar2026exact}
+Tohid Atashbar.
+\newblock A revenue-optimal {DSIC} auction for two bidders and two items with
+  independent uniform values: An exact limit construction and certified revenue
+  bounds.
+\newblock Preprint and code, \url{https://doi.org/10.5281/zenodo.25440374},
+  2026.
+
+\bibitem[Briest et~al.(2015)Briest, Chawla, Kleinberg, and
+  Weinberg]{briest2015pricing}
+Patrick Briest, Shuchi Chawla, Robert Kleinberg, and S.~Matthew Weinberg.
+\newblock Pricing lotteries.
+\newblock \emph{Journal of Economic Theory}, 156:\penalty0 144--174, 2015.
+
+\bibitem[Cai et~al.(2016)Cai, Devanur, and Weinberg]{cai2016duality}
+Yang Cai, Nikhil~R. Devanur, and S.~Matthew Weinberg.
+\newblock A duality-based unified approach to {Bayesian} mechanism design.
+\newblock In \emph{Proceedings of the 48th Annual ACM Symposium on Theory of
+  Computing (STOC)}, pages 926--939, 2016.
+
+\bibitem[Curry et~al.(2020)Curry, Chiang, Goldstein, and
+  Dickerson]{curry2020certifying}
+Michael Curry, Ping-Yeh Chiang, Tom Goldstein, and John Dickerson.
+\newblock Certifying strategyproof auction networks.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~33, pages 4987--4998, 2020.
+
+\bibitem[Daskalakis et~al.(2017)Daskalakis, Deckelbaum, and
+  Tzamos]{daskalakis2017strong}
+Constantinos Daskalakis, Alan Deckelbaum, and Christos Tzamos.
+\newblock Strong duality for a multiple-good monopolist.
+\newblock \emph{Econometrica}, 85\penalty0 (3):\penalty0 735--767, 2017.
+
+\bibitem[D{\"u}tting et~al.(2019)D{\"u}tting, Feng, Narasimhan, Parkes, and
+  Ravindranath]{duetting2019optimal}
+Paul D{\"u}tting, Zhe Feng, Harikrishna Narasimhan, David~C. Parkes, and
+  Sai~Srivatsa Ravindranath.
+\newblock Optimal auctions through deep learning.
+\newblock In \emph{Proceedings of the 36th International Conference on Machine
+  Learning (ICML)}, volume~97, pages 1706--1715, 2019.
+
+\bibitem[D{\"u}tting et~al.(2024)D{\"u}tting, Feng, Narasimhan, Parkes, and
+  Ravindranath]{duetting2024optimal}
+Paul D{\"u}tting, Zhe Feng, Harikrishna Narasimhan, David~C. Parkes, and
+  Sai~Srivatsa Ravindranath.
+\newblock Optimal auctions through deep learning: Advances in differentiable
+  economics.
+\newblock \emph{Journal of the ACM}, 71\penalty0 (1):\penalty0 1--53, 2024.
+
+\bibitem[Fang(2026)]{fang2026explicit}
+J.~Fang.
+\newblock An explicit mechanism and primal--dual revenue certificates for a
+  two-bidder, two-item auction.
+\newblock Preprint and code,
+  \url{https://github.com/Baymax-ray/two-bidder-two-item-dsic-certificates},
+  2026.
+
+\bibitem[Giannakopoulos and Koutsoupias(2018)]{giannakopoulos2018duality}
+Yiannis Giannakopoulos and Elias Koutsoupias.
+\newblock Duality and optimality of auctions for uniform distributions.
+\newblock \emph{SIAM Journal on Computing}, 47\penalty0 (1):\penalty0 121--165,
+  2018.
+
+\bibitem[Hart and Nisan(2019)]{hart2019selling}
+Sergiu Hart and Noam Nisan.
+\newblock Selling multiple correlated goods: Revenue maximization and menu-size
+  complexity.
+\newblock \emph{Journal of Economic Theory}, 183:\penalty0 991--1029, 2019.
+
+\bibitem[Hart and Reny(2015)]{hart2015maximal}
+Sergiu Hart and Philip~J. Reny.
+\newblock Maximal revenue with multiple goods: Nonmonotonicity and other
+  observations.
+\newblock \emph{Theoretical Economics}, 10\penalty0 (3):\penalty0 893--922,
+  2015.
+
+\bibitem[Jiang et~al.(2026)Jiang, Parkes, and Wang]{jiang2026duality}
+Yanchen Jiang, David~C. Parkes, and Tonghan Wang.
+\newblock Duality for optimal multi-item, multi-bidder auction design: Revenue
+  certificates through deep learning.
+\newblock In \emph{Proceedings of the 27th ACM Conference on Economics and
+  Computation (EC)}, 2026.
+\newblock arXiv:2606.10112.
+
+\bibitem[Manelli and Vincent(2006)]{manelli2006bundling}
+Alejandro~M. Manelli and Daniel~R. Vincent.
+\newblock Bundling as an optimal selling mechanism for a multiple-good
+  monopolist.
+\newblock \emph{Journal of Economic Theory}, 127\penalty0 (1):\penalty0 1--35,
+  2006.
+
+\bibitem[Manelli and Vincent(2007)]{manelli2007multidimensional}
+Alejandro~M. Manelli and Daniel~R. Vincent.
+\newblock Multidimensional mechanism design: Revenue maximization and the
+  multiple-good monopoly.
+\newblock \emph{Journal of Economic Theory}, 137\penalty0 (1):\penalty0
+  153--185, 2007.
+
+\bibitem[McAfee and McMillan(1988)]{mcafee1988multidimensional}
+R.~Preston McAfee and John McMillan.
+\newblock Multidimensional incentive compatibility and mechanism design.
+\newblock \emph{Journal of Economic Theory}, 46\penalty0 (2):\penalty0
+  335--354, 1988.
+
+\bibitem[Myerson(1981)]{myerson1981optimal}
+Roger~B. Myerson.
+\newblock Optimal auction design.
+\newblock \emph{Mathematics of Operations Research}, 6\penalty0 (1):\penalty0
+  58--73, 1981.
+
+\bibitem[Okada and Mikami(2026)]{okada2026revenue}
+G.~Okada and S.~Mikami.
+\newblock Revenue-optimal auctions for two additive bidders with two uniformly
+  valued items, 2026.
+\newblock Working paper, arXiv:2611.38727.
+
+\bibitem[Palfrey(1983)]{palfrey1983bundling}
+Thomas~R. Palfrey.
+\newblock Bundling decisions by a multiproduct monopolist with incomplete
+  information.
+\newblock \emph{Econometrica}, 51\penalty0 (2):\penalty0 463--483, 1983.
+
+\bibitem[Pavlov(2011)]{pavlov2011optimal}
+Gregory Pavlov.
+\newblock Optimal mechanism for selling two goods.
+\newblock \emph{The B.E. Journal of Theoretical Economics}, 11\penalty0
+  (1):\penalty0 Article 4, 2011.
+
+\bibitem[Rochet(1987)]{rochet1987necessary}
+Jean-Charles Rochet.
+\newblock A necessary and sufficient condition for rationalizability in a
+  quasi-linear context.
+\newblock \emph{Journal of Mathematical Economics}, 16\penalty0 (2):\penalty0
+  191--200, 1987.
+
+\bibitem[Rochet and Chon{\'e}(1998)]{rochet1998ironing}
+Jean-Charles Rochet and Philippe Chon{\'e}.
+\newblock Ironing, sweeping, and multidimensional screening.
+\newblock \emph{Econometrica}, 66\penalty0 (4):\penalty0 783--826, 1998.
+
+\bibitem[Shen et~al.(2019)Shen, Tang, and Zuo]{shen2019automated}
+Weiran Shen, Pingzhong Tang, and Song Zuo.
+\newblock Automated mechanism design via neural networks.
+\newblock In \emph{Proceedings of the 18th International Conference on
+  Autonomous Agents and MultiAgent Systems (AAMAS)}, pages 215--223, 2019.
+
+\bibitem[Thanassoulis(2004)]{thanassoulis2004haggling}
+John Thanassoulis.
+\newblock Haggling over substitutes.
+\newblock \emph{Journal of Economic Theory}, 117\penalty0 (2):\penalty0
+  217--245, 2004.
+
+\bibitem[Wang et~al.(2024)Wang, Jiang, and Parkes]{wang2024gemnet}
+Tonghan Wang, Yanchen Jiang, and David~C. Parkes.
+\newblock {GemNet}: Menu-based, strategy-proof multi-bidder auctions through
+  deep learning.
+\newblock In \emph{Proceedings of the 25th ACM Conference on Economics and
+  Computation (EC)}, page 1108, 2024.
+\newblock arXiv:2406.07428.
+
+\bibitem[Yao(2015)]{yao2015n}
+Andrew Chi-Chih Yao.
+\newblock An $n$-to-$1$ bidder reduction for multi-item auctions and its
+  applications.
+\newblock In \emph{Proceedings of the 26th Annual ACM-SIAM Symposium on
+  Discrete Algorithms (SODA)}, pages 92--109, 2015.
+
+\bibitem[Yao(2017)]{yao2017dominant}
+Andrew Chi-Chih Yao.
+\newblock Dominant-strategy versus {Bayesian} multi-item auctions: Maximum
+  revenue determination and comparison.
+\newblock In \emph{Proceedings of the 2017 ACM Conference on Economics and
+  Computation (EC)}, pages 3--20, 2017.
+
+\bibitem[Yin(2026)]{yin2026optimal}
+Zihang Yin.
+\newblock Optimal multi-item auctions and the cost of dominant strategies,
+  2026.
+\newblock Working paper, arXiv:2612.20462.
+
+\end{thebibliography}

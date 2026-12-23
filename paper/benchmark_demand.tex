@@ -1,0 +1,91 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,inner sep=1.5pt,line join=round]
+\definecolor{nav}{HTML}{154273}
+\definecolor{redline}{HTML}{B5332B}
+\definecolor{pine}{HTML}{147453}
+\definecolor{ochre}{HTML}{B95600}
+\definecolor{gridline}{HTML}{D6E0E8}
+\definecolor{tick}{HTML}{354F67}
+\begin{scope}[xshift=0.0cm]
+\draw[gridline,thin] (0.000000,0.000000) -- (0.000000,5.450000);
+\node[text=nav,anchor=north,text=tick] at (0.000000,-0.110000) {$0$};
+\draw[gridline,thin] (1.362500,0.000000) -- (1.362500,5.450000);
+\node[text=nav,anchor=north,text=tick] at (1.362500,-0.110000) {$0.25$};
+\draw[gridline,thin] (2.725000,0.000000) -- (2.725000,5.450000);
+\node[text=nav,anchor=north,text=tick] at (2.725000,-0.110000) {$0.5$};
+\draw[gridline,thin] (4.087500,0.000000) -- (4.087500,5.450000);
+\node[text=nav,anchor=north,text=tick] at (4.087500,-0.110000) {$0.75$};
+\draw[gridline,thin] (5.450000,0.000000) -- (5.450000,5.450000);
+\node[text=nav,anchor=north,text=tick] at (5.450000,-0.110000) {$1$};
+\draw[gridline,thin] (0.000000,0.000000) -- (5.450000,0.000000);
+\node[text=nav,anchor=east,text=tick] at (-0.110000,0.000000) {$0$};
+\draw[gridline,thin] (0.000000,1.362500) -- (5.450000,1.362500);
+\node[text=nav,anchor=east,text=tick] at (-0.110000,1.362500) {$0.25$};
+\draw[gridline,thin] (0.000000,2.725000) -- (5.450000,2.725000);
+\node[text=nav,anchor=east,text=tick] at (-0.110000,2.725000) {$0.5$};
+\draw[gridline,thin] (0.000000,4.087500) -- (5.450000,4.087500);
+\node[text=nav,anchor=east,text=tick] at (-0.110000,4.087500) {$0.75$};
+\draw[gridline,thin] (0.000000,5.450000) -- (5.450000,5.450000);
+\node[text=nav,anchor=east,text=tick] at (-0.110000,5.450000) {$1$};
+\node[text=nav,font=\bfseries] at (2.725000,5.890000) {(a) Deterministic benchmark $\mathcal B$};
+\node[text=nav,] at (2.725000,-0.750000) {Value $v_1$};
+\node[text=nav,rotate=90] at (-1.220000,2.725000) {Value $v_2$};
+\path[fill=gray!7,draw=nav!78,line width=.20pt] (3.647335,3.328692) -- (0.000000,3.328692) -- (0.000000,0.000000) -- (5.081012,0.000000) -- (5.081012,1.895015) -- cycle;
+\path[fill=pine!24,draw=nav!78,line width=.20pt] (5.081012,1.895015) -- (5.081012,0.000000) -- (5.450000,0.000000) -- (5.450000,1.895015) -- cycle;
+\path[fill=cyan!13!gray!19,draw=nav!78,line width=.20pt] (0.000000,3.328692) -- (3.647335,3.328692) -- (3.647335,5.450000) -- (0.000000,5.450000) -- cycle;
+\path[fill=nav!31,draw=nav!78,line width=.20pt] (3.647335,3.328692) -- (5.081012,1.895015) -- (5.450000,1.895015) -- (5.450000,5.450000) -- (3.647335,5.450000) -- cycle;
+\node[text=nav,] at (1.798500,2.234500) {Exit};
+\node[text=nav,] at (1.471500,4.392700) {Item 2};
+\node[text=nav,] at (4.561650,4.392700) {Bundle};
+\node[text=nav,text=pine] at (4.087500,0.517750) {Item 1};
+\draw[pine,->] (4.550750,0.517750) -- (5.221100,0.517750);
+\fill[redline] (4.959500,1.907500) circle (1.65pt);
+\draw[redline,->] (3.597000,1.907500) -- (4.823250,1.907500);
+\node[text=nav,text=redline] at (3.379000,1.907500) {$v$};
+\draw[nav,line width=.65pt] (0,0) rectangle (5.450000,5.450000);
+\end{scope}
+\begin{scope}[xshift=7.3cm]
+\draw[gridline,thin] (0.000000,0.000000) -- (0.000000,5.450000);
+\node[text=nav,anchor=north,text=tick] at (0.000000,-0.110000) {$0$};
+\draw[gridline,thin] (1.362500,0.000000) -- (1.362500,5.450000);
+\node[text=nav,anchor=north,text=tick] at (1.362500,-0.110000) {$0.25$};
+\draw[gridline,thin] (2.725000,0.000000) -- (2.725000,5.450000);
+\node[text=nav,anchor=north,text=tick] at (2.725000,-0.110000) {$0.5$};
+\draw[gridline,thin] (4.087500,0.000000) -- (4.087500,5.450000);
+\node[text=nav,anchor=north,text=tick] at (4.087500,-0.110000) {$0.75$};
+\draw[gridline,thin] (5.450000,0.000000) -- (5.450000,5.450000);
+\node[text=nav,anchor=north,text=tick] at (5.450000,-0.110000) {$1$};
+\draw[gridline,thin] (0.000000,0.000000) -- (5.450000,0.000000);
+\node[text=nav,anchor=east,text=tick] at (-0.110000,0.000000) {$0$};
+\draw[gridline,thin] (0.000000,1.362500) -- (5.450000,1.362500);
+\node[text=nav,anchor=east,text=tick] at (-0.110000,1.362500) {$0.25$};
+\draw[gridline,thin] (0.000000,2.725000) -- (5.450000,2.725000);
+\node[text=nav,anchor=east,text=tick] at (-0.110000,2.725000) {$0.5$};
+\draw[gridline,thin] (0.000000,4.087500) -- (5.450000,4.087500);
+\node[text=nav,anchor=east,text=tick] at (-0.110000,4.087500) {$0.75$};
+\draw[gridline,thin] (0.000000,5.450000) -- (5.450000,5.450000);
+\node[text=nav,anchor=east,text=tick] at (-0.110000,5.450000) {$1$};
+\node[text=nav,font=\bfseries] at (2.725000,5.890000) {(b) Randomized menu $\mathcal M$};
+\node[text=nav,] at (2.725000,-0.750000) {Value $v_1$};
+\path[fill=gray!7,draw=nav!78,line width=.20pt] (5.058657,1.217556) -- (4.973225,1.547982) -- (4.910793,1.762030) -- (4.789410,2.158697) -- (4.632180,2.359185) -- (3.649734,3.341632) -- (0.000000,3.341632) -- (0.000000,0.000000) -- (5.081321,0.000000) -- (5.081321,1.015286) -- cycle;
+\path[fill=pine!24,draw=nav!78,line width=.20pt] (5.081321,1.015286) -- (5.081321,0.000000) -- (5.450000,0.000000) -- (5.450000,1.015286) -- cycle;
+\path[fill=cyan!13!gray!19,draw=nav!78,line width=.20pt] (0.000000,3.341632) -- (3.649734,3.341632) -- (3.649734,5.450000) -- (0.000000,5.450000) -- cycle;
+\path[fill=orange!31,draw=nav!78,line width=.20pt] (5.058657,1.217556) -- (5.081321,1.015286) -- (5.450000,1.015286) -- (5.450000,1.217556) -- cycle;
+\path[fill=orange!40,draw=nav!78,line width=.20pt] (4.973225,1.547982) -- (5.058657,1.217556) -- (5.450000,1.217556) -- (5.450000,1.547982) -- cycle;
+\path[fill=orange!42,draw=nav!78,line width=.20pt] (4.910793,1.762030) -- (4.973225,1.547982) -- (5.450000,1.547982) -- (5.450000,1.762030) -- cycle;
+\path[fill=orange!43,draw=nav!78,line width=.20pt] (4.789410,2.158697) -- (4.910793,1.762030) -- (5.450000,1.762030) -- (5.450000,2.158697) -- cycle;
+\path[fill=orange!72,draw=nav!78,line width=.20pt] (4.632180,2.359185) -- (4.789410,2.158697) -- (5.450000,2.158697) -- (5.450000,2.359185) -- cycle;
+\path[fill=nav!31,draw=nav!78,line width=.20pt] (3.649734,3.341632) -- (4.632180,2.359185) -- (5.450000,2.359185) -- (5.450000,5.450000) -- (3.649734,5.450000) -- cycle;
+\node[text=nav,] at (1.798500,2.234500) {Exit};
+\node[text=nav,] at (1.471500,4.392700) {Item 2};
+\node[text=nav,] at (4.561650,4.392700) {Bundle};
+\node[text=nav,text=pine] at (4.087500,0.517750) {Item 1};
+\draw[pine,->] (4.550750,0.517750) -- (5.221100,0.517750);
+\fill[redline] (4.959500,1.907500) circle (1.65pt);
+\draw[redline,->] (3.597000,1.907500) -- (4.823250,1.907500);
+\node[text=nav,text=redline] at (3.379000,1.907500) {$v$};
+\draw[nav,densely dashed,line width=.77pt] (5.081012,0.000000) -- (5.081012,1.895015) -- (3.647335,3.328692) -- (0.000000,3.328692);
+\node[text=nav,text=ochre] at (2.730450,2.834000) {Partial bundles};
+\draw[ochre,->] (3.973050,2.834000) -- (5.275600,2.245400);
+\draw[nav,line width=.65pt] (0,0) rectangle (5.450000,5.450000);
+\end{scope}
+\end{tikzpicture}

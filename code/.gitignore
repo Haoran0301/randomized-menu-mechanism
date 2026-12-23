@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+*.so
+build/
+release_assets/
+data/upper_tariffs.txt

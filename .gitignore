@@ -1,0 +1,11 @@
+/release_assets/
+**/__pycache__/
+*.py[cod]
+*.log
+*.aux
+*.out
+*.blg
+/verification_summary.json
+/.venv/
+/result.json
+/code/data/upper_tariffs.txt
