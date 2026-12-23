@@ -41,7 +41,7 @@ On Linux, run the following commands.
 ```bash
 python3 code/verify.py --quick
 python3 code/verify.py --threads 16 --json verification_summary.json
-python3 code/compare.py --report verification_summary.json --figure paper/demand.tex
+python3 code/compare.py --report verification_summary.json
 ```
 
 `--quick` verifies all `434,305,600` oriented deterministic four-corner Farkas pairs and selected profile/boundary checks in pure Python (~35 seconds). The full cold proof compiles the three C++17 kernels (`base_replay.cpp`, `warp_areas.cpp`, `endpoint_caps.cpp`), verifies all `9,743,809` upper-edge quotes across `1,839,512` dyadic leaf blocks (`0` supply rejections), rebuilds `allocation_caps.tsv` byte-for-byte, and certifies the two-sided rational revenue enclosure (~1.7 minutes on 16 OpenMP threads, `< 1 GiB` resident memory). `compare.py` computes the worked example from exact rational demand polygons and encloses the same-price four-corner restriction $\mathcal{D}$.
@@ -59,12 +59,4 @@ python3 -B deterministic/benchmark.py --report verification_summary.json
 python3 -B figures/render.py
 ```
 
-## Building the paper
-
-All four generated TikZ figures are included in `paper/`. With Bash, GNU `tar`, and a TeX Live distribution (`pdflatex`, `bibtex`, `tikz`, `lmodern`), run:
-
-```bash
-bash paper/build.sh
-```
-
-This produces `paper/main.pdf` and `paper/arxiv_submission.tar.gz` containing the manuscript, its bibliography (`main.bbl`, `references.bib`), and its four TikZ figure inputs.
+The figure scripts generate TikZ inputs. Compiling the full manuscript requires a separate LaTeX source checkout. The compiled PDF is available in [`paper/`](paper/) and as a [release download](https://github.com/Haoran0301/randomized-menu-mechanism/releases/download/v1.0.0/randomized-menu-mechanism.pdf).

@@ -9,3 +9,5 @@
 /.venv/
 /result.json
 /code/data/upper_tariffs.txt
+/paper/*
+!/paper/main.pdf
